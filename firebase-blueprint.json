@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "CriticalPoint": {
+      "title": "CriticalPoint",
+      "description": "Punto crítico de anegamiento, boca de tormenta, desagüe pluvial o estación de bombeo en la zona Oeste de la ciudad de Santa Fe.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Nombre corto o esquina del punto crítico.",
+          "minLength": 4,
+          "maxLength": 120
+        },
+        "neighborhood": {
+          "type": "string",
+          "description": "Barrio de la zona Oeste de Santa Fe.",
+          "enum": [
+            "Barranquitas",
+            "Villa del Parque",
+            "Santa Rosa de Lima",
+            "Chalet",
+            "San Lorenzo",
+            "Centenario",
+            "Las Flores",
+            "Yapeyú"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "description": "Tipo de infraestructura o punto hídrico.",
+          "enum": [
+            "boca_tormenta",
+            "anegamiento",
+            "estacion_bombeo",
+            "desague_pluvial"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "description": "Estado operativo actual.",
+          "enum": [
+            "operativa",
+            "obstruida",
+            "critica",
+            "en_mantenimiento"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "description": "Nivel de severidad hidráulica.",
+          "enum": [
+            "baja",
+            "media",
+            "alta",
+            "critica"
+          ]
+        },
+        "cause": {
+          "type": "string",
+          "description": "Causa principal predominante.",
+          "enum": [
+            "residuos_solidos",
+            "lluvia_intensa",
+            "crecida_salado",
+            "infraestructura"
+          ]
+        },
+        "lat": {
+          "type": "number",
+          "description": "Latitud en Santa Fe Oeste."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Longitud en Santa Fe Oeste."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detalle técnico y de escurrimiento.",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "affectedActors": {
+          "type": "string",
+          "description": "Actores directos e indirectos impactados.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "visibility": {
+          "type": "string",
+          "description": "Visibilidad pública del registro cívico.",
+          "enum": [
+            "public"
+          ]
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "UID del usuario que realizó la última actualización.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creación (serverTimestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de última actualización (serverTimestamp)."
+        }
+      },
+      "required": [
+        "title",
+        "neighborhood",
+        "category",
+        "status",
+        "severity",
+        "cause",
+        "lat",
+        "lng",
+        "description",
+        "affectedActors",
+        "visibility",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CitizenReport": {
+      "title": "CitizenReport",
+      "description": "Reporte vecinal sobre obstrucción de bocas de tormenta, anegamiento de calles o interrupción de servicios en la zona Oeste.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "description": "UID del vecino o referente autenticado.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reporterAlias": {
+          "type": "string",
+          "description": "Nombre público o alias del reportante (sin datos de contacto).",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "neighborhood": {
+          "type": "string",
+          "description": "Barrio afectado.",
+          "enum": [
+            "Barranquitas",
+            "Villa del Parque",
+            "Santa Rosa de Lima",
+            "Chalet",
+            "San Lorenzo",
+            "Centenario",
+            "Las Flores",
+            "Yapeyú"
+          ]
+        },
+        "streetIntersection": {
+          "type": "string",
+          "description": "Intersección o referencia vial exacta.",
+          "minLength": 4,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "description": "Tipo de incidente reportado.",
+          "enum": [
+            "boca_tormenta_obstruida",
+            "calle_anegada",
+            "desborde_desague",
+            "corte_transito_servicios"
+          ]
+        },
+        "cause": {
+          "type": "string",
+          "description": "Causa observada.",
+          "enum": [
+            "residuos_solidos",
+            "lluvia_intensa",
+            "crecida_salado",
+            "infraestructura"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "description": "Severidad percibida.",
+          "enum": [
+            "media",
+            "alta",
+            "critica"
+          ]
+        },
+        "waterLevelCm": {
+          "type": "number",
+          "description": "Altura estimada de agua acumulada en centímetros (0 a 250)."
+        },
+        "blockedServices": {
+          "type": "array",
+          "description": "Servicios o circulaciones afectadas (máximo 5 elementos)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Descripción de la situación y actores perjudicados.",
+          "minLength": 8,
+          "maxLength": 600
+        },
+        "lat": {
+          "type": "number",
+          "description": "Latitud de ubicación del incidente."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Longitud de ubicación del incidente."
+        },
+        "status": {
+          "type": "string",
+          "description": "Estado de seguimiento del reporte.",
+          "enum": [
+            "pendiente",
+            "verificado",
+            "resuelto"
+          ]
+        },
+        "visibility": {
+          "type": "string",
+          "description": "Visibilidad pública comunitaria.",
+          "enum": [
+            "public"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creación (serverTimestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de actualización (serverTimestamp)."
+        }
+      },
+      "required": [
+        "authorUid",
+        "reporterAlias",
+        "neighborhood",
+        "streetIntersection",
+        "category",
+        "cause",
+        "severity",
+        "waterLevelCm",
+        "blockedServices",
+        "description",
+        "lat",
+        "lng",
+        "status",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Datos privados del usuario autenticado (PII aislada).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/criticalPoints/{pointId}": {
+      "schema": {
+        "$ref": "#/entities/CriticalPoint"
+      },
+      "description": "Puntos críticos hídricos y bocas de tormenta en la zona Oeste de Santa Fe."
+    },
+    "/citizenReports/{reportId}": {
+      "schema": {
+        "$ref": "#/entities/CitizenReport"
+      },
+      "description": "Reportes vecinales públicos sin PII sobre anegamientos y obstrucciones."
+    },
+    "/users/{userId}/private/profile": {
+      "schema": {
+        "$ref": "#/entities/UserPrivateProfile"
+      },
+      "description": "Perfil privado aislado con información personal del usuario."
+    }
+  }
+}
